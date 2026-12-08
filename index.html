@@ -1,20 +1,33 @@
 
-<h1>Xin chào! 👋</h1>
-<p>Đây là trang web đầu tiên của mình.</p>
-<p>Mình đang học làm web, nhìn đẹp hơn rồi nè!</p>
-<button onclick="chao()">Nhấn vào mình đi</button>
-<p id="ketqua"></p>
+<h1>Máy tính của Huyền 🧮</h1>
+<p>Nhập 2 số rồi bấm Cộng hoặc Trừ nha!</p>
+
+<input type="number" id="so1" placeholder="Nhập số 1">
+<input type="number" id="so2" placeholder="Nhập số 2">
+<br><br>
+
+<button onclick="cong()">➕ Cộng</button>
+<button onclick="tru()">➖ Trừ</button>
+
+<h2 id="ketqua">Kết quả sẽ hiện ở đây</h2>
 
 <script>
-function chao() {
-  document.getElementById("ketqua").innerHTML = "🎉 Chào bạn! Bạn bấm giỏi quá!";
+function cong() {
+  let a = Number(document.getElementById("so1").value);
+  let b = Number(document.getElementById("so2").value);
+  document.getElementById("ketqua").innerHTML = "Kết quả: " + (a + b);
+}
+function tru() {
+  let a = Number(document.getElementById("so1").value);
+  let b = Number(document.getElementById("so2").value);
+  document.getElementById("ketqua").innerHTML = "Kết quả: " + (a - b);
 }
 </script>
 
 <style>
-  body { text-align: center; font-family: sans-serif; background: #e0f2ff; padding: 50px; }
-  h1 { color: #1e40af; font-size: 40px; }
-  p { font-size: 18px; }
-  button { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 10px; font-size: 18px; }
-  #ketqua { color: #dc2626; font-weight: bold; font-size: 22px; }
+  body { text-align: center; font-family: sans-serif; background: #fef9c3; padding: 50px; }
+  h1 { color: #854d0e; }
+  input { padding: 12px; font-size: 18px; width: 140px; border-radius: 10px; border: 2px solid #facc15; text-align: center; }
+  button { background: #eab308; border: none; padding: 12px 20px; border-radius: 10px; font-size: 18px; margin: 5px; }
+  #ketqua { color: #dc2626; }
 </style>
