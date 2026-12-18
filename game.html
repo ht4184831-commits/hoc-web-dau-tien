@@ -1,21 +1,29 @@
 <!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"><title>Game Bấm Nhanh của TOÀN</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Game Cua TOAN</title>
+<style>
+body{text-align:center;overflow:hidden;touch-action:manipulation;font-family:sans-serif}
+button{font-size:40px;padding:25px;touch-action:manipulation}
+</style>
+</head>
 <body>
-<h1>🎮 Game Bấm Nhanh của TOÀN</h1>
-<p>Điểm: <span id="diem">0</span></p>
-<p>Thời gian: <span id="giay">10</span> giây</p>
-<button onclick="bam()" style="font-size:40px;padding:20px;">BẤM MÌNH ĐI! 👆</button>
+<h1>Game Cua TOAN</h1>
+<p>Diem: <span id="diem">0</span></p>
+<p>Thoi gian: <span id="giay">10</span> giay</p>
+<button id="nut">BAM MINH DI!</button>
 <br><br>
-<button onclick="choiLai()">Chơi lại</button>
+<button onclick="choiLai()">Choi lai</button>
 <br><br>
-<a href="index.html">⬅ Về máy tính</a> | <a href="account.html">➡ Xem Account</a>
+<a href="index.html">Ve may tinh</a>
 <script>
 let diem=0, giay=10, dangChoi=false, dongHo;
-function bam(){
-if(!dangChoi){dangChoi=true;dongHo=setInterval(function(){giay--;document.getElementById("giay").innerHTML=giay;if(giay<=0){clearInterval(dongHo);alert("Hết giờ! Toàn được "+diem+" điểm!");dangChoi=false;}},1000);}
-if(giay>0){diem++;document.getElementById("diem").innerHTML=diem;}
-}
+let nut=document.getElementById("nut");
+function bam(e){ if(e) e.preventDefault(); if(!dangChoi){dangChoi=true;dongHo=setInterval(function(){giay--;document.getElementById("giay").innerHTML=giay;if(giay<=0){clearInterval(dongHo);alert("Het gio! Toan duoc "+diem+" diem!");dangChoi=false;}},1000);} if(giay>0){diem++;document.getElementById("diem").innerHTML=diem;} }
+nut.addEventListener("touchstart", bam, {passive:false});
+nut.addEventListener("click", bam);
 function choiLai(){diem=0;giay=10;dangChoi=false;clearInterval(dongHo);document.getElementById("diem").innerHTML=0;document.getElementById("giay").innerHTML=10;}
 </script>
 </body>
