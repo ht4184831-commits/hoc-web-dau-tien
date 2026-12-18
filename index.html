@@ -8,6 +8,8 @@
 
 <button onclick="cong()">➕ Cộng</button>
 <button onclick="tru()">➖ Trừ</button>
+<button onclick="nhan()">× nhan</button>
+<button onclick="chia()">/ chia</button>
 
 <h2 id="ketqua">Kết quả sẽ hiện ở đây</h2>
 
@@ -22,12 +24,16 @@ function tru() {
   let b = Number(document.getElementById("so2").value);
   document.getElementById("ketqua").innerHTML = "Kết quả: " + (a - b);
 }
+function nhan() {
+  let a = Number(document.getElementById("so1").value);
+  let b = Number(document.getElementById("so2").value);
+  document.getElementById("ketqua").innerHTML = "Kết quả: " + (a - b);
+}
+function chia() {
+  let a = Number(document.getElementById("so1").value);
+  let b = Number(document.getElementById("so2").value);
+  document.getElementById("ketqua").innerHTML = "Kết quả: " + (a - b);
+}
 </script>
-
-<style>
-  body { text-align: center; font-family: sans-serif; background: #fef9c3; padding: 50px; }
-  h1 { color: #854d0e; }
-  input { padding: 12px; font-size: 18px; width: 140px; border-radius: 10px; border: 2px solid #facc15; text-align: center; }
-  button { background: #eab308; border: none; padding: 12px 20px; border-radius: 10px; font-size: 18px; margin: 5px; }
-  #ketqua { color: #dc2626; }
-</style>
+</body>
+</html>
